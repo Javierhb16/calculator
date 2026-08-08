@@ -15,6 +15,14 @@ const operate = (op, n1, n2) => {
     if (op === '/') return divide(n1, n2);
 };
 
+const equal = document.querySelector(".equal");
+equal.addEventListener("click", () => {
+    n2 = result.textContent;
+    result.textContent = operate(operator, Number(n1), Number(n2));
+    n1 = result.textContent;
+    n2 = '';
+});
+
 const numbers = document.querySelectorAll(".number");
 numbers.forEach(num => {
     num.addEventListener("click", () => {
@@ -24,6 +32,9 @@ numbers.forEach(num => {
 
 const clear = document.querySelector(".clear");
 clear.addEventListener("click", () => {
+    n1 = '';
+    n2 = '';
+    operator = '';
     result.textContent = '0';
 });
 
