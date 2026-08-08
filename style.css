@@ -56,7 +56,7 @@ button {
     background-color: #4B4D52;
 }
 
-.operation {
+.operation, .equal {
     background-color: #F9991D;
 }
 
