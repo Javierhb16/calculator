@@ -36,8 +36,16 @@ backspace.addEventListener("click", () => {
 });
 
 const typeNumber = (num) => {
-    if (result.textContent === '0') {
+    if (result.textContent === '0' || n1 !== '') {
         result.textContent = '';
     }
     result.textContent += num;
 }
+
+const operations = document.querySelectorAll(".operation");
+operations.forEach(op => {
+    op.addEventListener("click", () => {
+        operator = op.textContent;
+        n1 = result.textContent;
+    });
+})
