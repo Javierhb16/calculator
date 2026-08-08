@@ -6,21 +6,25 @@ const result = document.querySelector(".result");
 const add = (a, b) => a + b;
 const subtract = (a, b) => a - b;
 const multiply = (a, b) => a * b;
-const divide = (a, b) => a / b;
+const divide = (a, b) => (a / b).toFixed(5);
 
 const operate = (op, n1, n2) => {
     if (op === '+') return add(n1, n2);
     if (op === '-') return subtract(n1, n2);
-    if (op === '*') return multiply(n1, n2);
+    if (op === 'x') return multiply(n1, n2);
     if (op === '/') return divide(n1, n2);
 };
 
 const equal = document.querySelector(".equal");
 equal.addEventListener("click", () => {
-    n2 = result.textContent;
-    result.textContent = operate(operator, Number(n1), Number(n2));
-    n1 = result.textContent;
-    n2 = '';
+    if (n1 !== '' && operator !== '') {
+        n2 = result.textContent;
+        console.log("Operating: ", `${n1} ${operator} ${n2}`);
+        result.textContent = operate(operator, Number(n1), Number(n2));
+        n1 = result.textContent;
+        n2 = '';
+        operator = '';    
+    }
 });
 
 const numbers = document.querySelectorAll(".number");
@@ -56,7 +60,16 @@ const typeNumber = (num) => {
 const operations = document.querySelectorAll(".operation");
 operations.forEach(op => {
     op.addEventListener("click", () => {
-        operator = op.textContent;
+        if (operator !== '' && n1 !== '') {
+            n2 = result.textContent;
+            console.log("Operating: ", `${n1} ${operator} ${n2}`);
+            result.textContent = operate(operator, Number(n1), Number(n2));
+            operator = '';
+        }
+        if (operator.textContent !== '=') {
+            operator = op.textContent;
+        }
         n1 = result.textContent;
+        n2 = '';
     });
 })
