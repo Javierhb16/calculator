@@ -57,8 +57,19 @@ const typeNumber = (num) => {
         result.textContent = '';
         secondNumber = true;
     }
-    result.textContent += num;
+    if (num === '.') {
+        typeDecimal();
+    } else {
+        result.textContent += num;
+    }
 }
+
+const typeDecimal = () => {
+    if (!result.textContent.includes('.')) {
+        result.textContent += '.';
+    }
+}
+
 
 const operations = document.querySelectorAll(".operation");
 operations.forEach(op => {
