@@ -50,9 +50,12 @@ backspace.addEventListener("click", () => {
     }
 });
 
+let secondNumber = false;
+
 const typeNumber = (num) => {
-    if (result.textContent === '0' || n1 !== '') {
+    if (result.textContent === '0' || (operator !== '' && !secondNumber)) {
         result.textContent = '';
+        secondNumber = true;
     }
     result.textContent += num;
 }
@@ -61,15 +64,18 @@ const operations = document.querySelectorAll(".operation");
 operations.forEach(op => {
     op.addEventListener("click", () => {
         if (operator !== '' && n1 !== '') {
-            n2 = result.textContent;
-            console.log("Operating: ", `${n1} ${operator} ${n2}`);
-            result.textContent = operate(operator, Number(n1), Number(n2));
-            operator = '';
+            if (secondNumber) {
+                n2 = result.textContent;
+                console.log("Operating: ", `${n1} ${operator} ${n2}`);
+                result.textContent = operate(operator, Number(n1), Number(n2));
+                operator = '';
+            }
         }
         if (operator.textContent !== '=') {
             operator = op.textContent;
         }
         n1 = result.textContent;
         n2 = '';
+        secondNumber = false;
     });
-})
+});
